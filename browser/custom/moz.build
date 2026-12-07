@@ -20,6 +20,7 @@ MOZ_SRC_FILES += [
     "EmbedBlocker.sys.mjs",
     "EmbedBlockerChild.sys.mjs",
     "EmbedBlockerParent.sys.mjs",
+    "SiteKeys.sys.mjs",
     "SiteTimer.sys.mjs",
     "TabNumberHints.sys.mjs",
 ]
