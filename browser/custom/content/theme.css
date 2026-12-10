@@ -79,6 +79,17 @@
     U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Levi's own sites give Firefox the light grey as scrollbar-color, which
+ * Firefox darkens under the pointer instead of turning it the dark grey.
+ * Letting go of it here leaves the scrollbar prefs in custom-prefs.js, which
+ * draw what the site draws in Chrome. */
+@-moz-document domain("levihanlen.com"), domain("localhost"),
+  domain("127.0.0.1") {
+  * {
+    scrollbar-color: auto !important;
+  }
+}
+
 /* Firefox's own pages. about:blank is left out on purpose: web pages use it
  * for frames, and it must keep looking like the web. */
 @-moz-document url-prefix("chrome://browser/"), url-prefix("chrome://global/"),
@@ -122,7 +133,6 @@
     --custom-font: "Custom EB Garamond", Georgia, serif;
 
     color-scheme: dark !important;
-    scrollbar-color: var(--custom-light) transparent !important;
 
     --background-color-canvas: var(--custom-lightest) !important;
     --background-color-box: var(--custom-lightest) !important;

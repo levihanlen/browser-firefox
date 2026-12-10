@@ -27,6 +27,25 @@ pref("ui.textSelectAttentionBackground", "#dbdbdc");
 pref("ui.textSelectAttentionForeground", "#111014");
 pref("ui.textHighlightBackground", "#59585b");
 pref("ui.textHighlightForeground", "#ffffff");
+// Scrollbars as life-nextjs draws them with ::-webkit-scrollbar: a square 8px
+// bar edge to edge, light grey on nothing, dark grey under the pointer and
+// while dragged, never fading out. Every page and the browser's own interface
+// get it. Firefox's Linux scrollbar drawing is the only one with a square
+// thumb that fills its track, so every platform uses it. thin is 8px too,
+// since life-nextjs asks for it in Firefox. A page's own scrollbar-color still
+// wins, except on Levi's own sites (theme.css).
+pref("widget.non-native-theme.scrollbar.style", 2);
+pref("widget.non-native-theme.scrollbar.size.override", 8);
+pref("widget.non-native-theme.gtk.scrollbar.thumb-size", "1.0");
+pref("widget.non-native-theme.gtk.scrollbar.round-thumb", false);
+pref("widget.non-native-theme.gtk.scrollbar.thumb-cross-size", 32);
+pref("layout.css.scrollbar-width-thin.disabled", true);
+pref("ui.useOverlayScrollbars", 0);
+pref("widget.gtk.overlay-scrollbars.enabled", false);
+pref("ui.themedScrollbar", "transparent");
+pref("ui.themedScrollbarThumb", "#3a3a3a");
+pref("ui.themedScrollbarThumbHover", "#a0a0a0");
+pref("ui.themedScrollbarThumbActive", "#a0a0a0");
 
 // Home and new tab
 pref("browser.startup.homepage", "https://www.levihanlen.com/home");

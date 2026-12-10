@@ -3,6 +3,8 @@
 
 "use strict";
 
+/* eslint-disable sdl/no-insecure-url */
+
 const { CustomTheme } = ChromeUtils.importESModule(
   "moz-src:///browser/custom/CustomTheme.sys.mjs"
 );
@@ -207,4 +209,42 @@ add_task(async function test_pref_turns_theme_off() {
   await SpecialPowers.popPrefEnv();
   Assert.ok(isRegistered(), "The sheet is registered again");
   Assert.equal(toolboxBackground(), SITE_BACKGROUND);
+});
+
+add_task(function test_scrollbars_match_the_site() {
+  let prefs = Services.prefs.getDefaultBranch("");
+  Assert.equal(prefs.getIntPref("widget.non-native-theme.scrollbar.style"), 2);
+  Assert.equal(
+    prefs.getIntPref("widget.non-native-theme.scrollbar.size.override"),
+    8
+  );
+  Assert.equal(prefs.getCharPref("ui.themedScrollbarThumb"), "#3a3a3a");
+  Assert.equal(prefs.getCharPref("ui.themedScrollbarThumbHover"), "#a0a0a0");
+  Assert.equal(
+    getComputedStyle(document.documentElement).scrollbarColor,
+    "auto",
+    "The browser window's scrollbars use the scrollbar prefs"
+  );
+});
+
+add_task(async function test_own_sites_let_go_of_scrollbar_color() {
+  const path = "browser/browser/custom/test/browser/file_site_keys.html";
+  for (let [host, expected] of [
+    ["127.0.0.1:8888", "auto"],
+    ["mochi.test:8888", "rgb(58, 58, 58) rgba(0, 0, 0, 0)"],
+  ]) {
+    await BrowserTestUtils.withNewTab(
+      `http://${host}/${path}`,
+      async browser => {
+        let color = await SpecialPowers.spawn(browser, [], () => {
+          let style = content.document.createElement("style");
+          style.textContent = "* { scrollbar-color: #3a3a3a transparent; }";
+          content.document.documentElement.append(style);
+          return content.getComputedStyle(content.document.documentElement)
+            .scrollbarColor;
+        });
+        Assert.equal(color, expected, `scrollbar-color on ${host}`);
+      }
+    );
+  }
 });
