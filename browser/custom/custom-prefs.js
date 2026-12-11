@@ -46,6 +46,9 @@ pref("ui.themedScrollbar", "transparent");
 pref("ui.themedScrollbarThumb", "#3a3a3a");
 pref("ui.themedScrollbarThumbHover", "#a0a0a0");
 pref("ui.themedScrollbarThumbActive", "#a0a0a0");
+// Time boxes on every site, and their picker, on a 24-hour clock: 18:45, with
+// no AM/PM. Dates keep the locale's order.
+pref("browser.custom.clock24.enabled", true);
 
 // Home and new tab
 pref("browser.startup.homepage", "https://www.levihanlen.com/home");

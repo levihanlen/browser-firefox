@@ -85,6 +85,11 @@ export class DateTimePickerPanel extends InputPickerPanelCommon {
     const { hour12 } = new Services.intl.DateTimeFormat(locale, {
       hour: "numeric",
     }).resolvedOptions();
+    // lh browser: times are on a 24-hour clock (browser.custom.clock24.enabled).
+    const clock24 = Services.prefs.getBoolPref(
+      "browser.custom.clock24.enabled",
+      false
+    );
 
     const { year, month, day, hour, minute, second, millisecond } =
       detail.value;
@@ -100,7 +105,7 @@ export class DateTimePickerPanel extends InputPickerPanelCommon {
       millisecond,
       locale,
       dir,
-      format: hour12 ? "12" : "24",
+      format: hour12 && !clock24 ? "12" : "24",
       min: detail.min,
       max: detail.max,
       step: detail.step,

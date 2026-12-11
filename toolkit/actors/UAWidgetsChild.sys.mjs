@@ -98,6 +98,7 @@ export class UAWidgetsChild extends JSWindowActorChild {
         prefKeys = [
           "dom.forms.datetime.timepicker",
           "privacy.resistFingerprinting",
+          "browser.custom.clock24.enabled",
         ];
         break;
       case "marquee":
