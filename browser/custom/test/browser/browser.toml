@@ -1,6 +1,7 @@
 [DEFAULT]
 support-files = [
   "file_gatekeeper.html",
+  "file_quick_search.sjs",
   "file_search_page.html",
   "file_site_keys.html",
   "file_site_timer.html",
@@ -18,6 +19,8 @@ prefs = ["browser.custom.tabWindows.enabled=false"]
 ["browser_custom_embed_blocker.js"]
 
 ["browser_custom_gatekeeper.js"]
+
+["browser_custom_quick_search.js"]
 
 ["browser_custom_site_keys.js"]
 
