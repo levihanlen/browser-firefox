@@ -1,2 +1,2 @@
-<!-- Tabler Icons (Plus), MIT License: https://github.com/tabler/tabler-icons -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="context-fill" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg>
+<!-- life-nextjs's Plus, from scripts/lh-reader/icons.mjs by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-1.75 -1.75 12.5 12.5" fill="context-fill"><path d="M4.95 0.55L4.95 8.45L4.05 8.45L4.05 0.55ZM0.55 4.05L8.45 4.05L8.45 4.95L0.55 4.95Z"/></svg>

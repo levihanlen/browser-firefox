@@ -23,8 +23,9 @@
  *
  * Every color is solid. Every single-line thing is one row tall (32px), with
  * its text 8px in from its edge; square buttons are a row wide and touch.
- * Text is 14px, 18px at most, and the interface is lowercase. Icons are
- * Tabler's, at a 1.5 stroke and 18px. Corners are square, lines are 1pt,
+ * Text is 14px, 18px at most, and the interface is lowercase. Icons are the
+ * site's own drawings at 18px (source/make_icons.mjs), and Tabler's at a 1.5
+ * stroke where it has none. Corners are square, lines are 1pt,
  * there are no shadows, nothing animates, there is one font, and the weights
  * are normal and lh-bold (500).
  *
@@ -109,14 +110,18 @@
   url-prefix("about:rights"), url-prefix("about:license"),
   url-prefix("about:mozilla"), url-prefix("about:buildconfig") {
   :root {
-    /* lightest, darkest, dark and light in life-nextjs, all solid: each is
-     * the shade the site's old see-through one made over the page. line is
-     * the same shade as light. There is no medium. */
-    --custom-lightest: #111014;
-    --custom-darkest: #e7e7e8;
-    --custom-dark: #a09fa1;
-    --custom-light: #39393c;
-    --custom-line: #39393c;
+    /* lightest, darkest, dark and light in life-nextjs, all solid and pure
+     * grey. line is the same shade as light. There is no medium. */
+    --custom-lightest: hsl(0, 0%, 7%);
+    --custom-darkest: hsl(0, 0%, 90.8%);
+    --custom-dark: hsl(0, 0%, 62.7%);
+    --custom-light: hsl(0, 0%, 22.9%);
+    --custom-line: var(--custom-light);
+    /* The site's accents, at its --val-lightness. */
+    --custom-lh-red: oklch(80% 0.25 25);
+    --custom-lh-yellow: oklch(80% 0.25 90);
+    --custom-lh-green: oklch(80% 0.25 150);
+    --custom-lh-blue: oklch(80% 0.25 260);
     --custom-line-width: 1pt;
     /* lh-btn-h at the desk: every single-line thing is this tall. */
     --custom-row: 32px;
@@ -188,12 +193,12 @@
 
     /* The site's tints (blue-light and the rest): its accents mixed 20% into
      * the page. */
-    --background-color-information: #1e3143 !important;
-    --background-color-success: #0e3b22 !important;
-    --background-color-warning: #403010 !important;
-    --background-color-critical: #412124 !important;
+    --background-color-information: color-mix(in srgb, var(--custom-lh-blue) 20%, var(--custom-lightest)) !important;
+    --background-color-success: color-mix(in srgb, var(--custom-lh-green) 20%, var(--custom-lightest)) !important;
+    --background-color-warning: color-mix(in srgb, var(--custom-lh-yellow) 20%, var(--custom-lightest)) !important;
+    --background-color-critical: color-mix(in srgb, var(--custom-lh-red) 20%, var(--custom-lightest)) !important;
     /* lh-red, the site's warning text. */
-    --text-color-error: #ff6665 !important;
+    --text-color-error: var(--custom-lh-red) !important;
 
     /* lh-link: underlined in the strongest white. */
     --link-color: var(--custom-darkest) !important;
@@ -392,6 +397,10 @@
     --panel-box-shadow: none !important;
     --panel-separator-color: var(--custom-line) !important;
     --panel-padding-block: 0 !important;
+    --panel-subview-body-padding-block: 0px !important;
+    --panel-subview-body-padding: 0px !important;
+    --panel-menuitem-margin-inline: 0px !important;
+    --panel-menuitem-margin: 0px !important;
     --arrowpanel-background: var(--custom-lightest) !important;
     --arrowpanel-color: var(--custom-darkest) !important;
     --arrowpanel-border-color: var(--custom-line) !important;
@@ -401,6 +410,10 @@
 
   menupopup {
     --panel-padding: 0 !important;
+  }
+
+  panel-list {
+    --panel-padding-block: 0 !important;
   }
 
   /* Rows in a menu are lh-btn-row, as in the site's command palette: a row
@@ -476,7 +489,7 @@
     --download-progress-fill-color: var(--custom-darkest) !important;
   }
 
-  /* Tabler's icons, wherever Firefox's own pages use the same ones. */
+  /* The site's icons, wherever Firefox's own pages use the same ones. */
   :is(.subviewbutton-back, .panel-header > .subviewbutton-back) {
     list-style-image: url("chrome://browser/content/custom/icons/arrow-left.svg") !important;
   }
@@ -711,7 +724,17 @@
     --urlbarView-margin-block: 0px !important;
     --urlbarView-margin-inline: 0px !important;
     --urlbarView-padding: 0px !important;
+    --urlbarView-results-padding: 0px !important;
     --urlbarView-small-font-size: 1em !important;
+  }
+
+  /* So are a form field's suggestions. */
+  #PopupAutoComplete > richlistbox {
+    padding: 0 !important;
+
+    > richlistitem {
+      margin: 0 !important;
+    }
   }
 
   .urlbarView-row *:not(img) {
@@ -778,7 +801,8 @@
     text-transform: lowercase;
   }
 
-  /* Firefox's icons become Tabler's. */
+  /* Firefox's icons become the site's, or Tabler's where the site has none:
+   * bookmark, chevrons-right, home, menu, puzzle, user and volume. */
   #back-button {
     list-style-image: url("chrome://browser/content/custom/icons/arrow-left.svg") !important;
   }

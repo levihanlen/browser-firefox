@@ -1,2 +1,2 @@
-<!-- Tabler Icons (Refresh), MIT License: https://github.com/tabler/tabler-icons -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="context-fill" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg>
+<!-- life-nextjs's Refresh, from scripts/lh-reader/icons.mjs by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-1.75 -1.75 12.5 12.5" fill="context-fill"><path d="M1.55 0.55L8.45 0.55L8.45 6.45L7.55 6.45L7.55 1.45L1.55 1.45ZM6.586 3.95L8 5.364L9.414 3.95L10.686 3.95L8 6.636L5.314 3.95ZM7.45 8.45L0.55 8.45L0.55 2.55L1.45 2.55L1.45 7.55L7.45 7.55ZM-1.686 5.05L1 2.364L3.686 5.05L2.414 5.05L1 3.636L-0.414 5.05Z"/></svg>

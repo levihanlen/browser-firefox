@@ -13,8 +13,8 @@ const sheetService = Cc[
   "@mozilla.org/content/style-sheet-service;1"
 ].getService(Ci.nsIStyleSheetService);
 
-const SITE_BACKGROUND = "rgb(17, 16, 20)";
-const SITE_LIGHT = "rgb(57, 57, 60)";
+const SITE_BACKGROUND = "rgb(18, 18, 18)";
+const SITE_LIGHT = "rgb(58, 58, 58)";
 const SITE_FONT = "Custom EB Garamond";
 const ROW = 32;
 
@@ -119,10 +119,17 @@ add_task(function test_every_line_is_a_row() {
   Assert.equal(box(close).right, box(gBrowser.selectedTab).right);
 });
 
-add_task(function test_icons_are_tabler() {
+add_task(async function test_icons_are_the_sites() {
   Assert.equal(
     getComputedStyle(document.getElementById("back-button")).listStyleImage,
     'url("chrome://browser/content/custom/icons/arrow-left.svg")'
+  );
+  let response = await fetch(
+    "chrome://browser/content/custom/icons/arrow-left.svg"
+  );
+  Assert.ok(
+    (await response.text()).includes("life-nextjs's ArrowLeft"),
+    "The icon is drawn from life-nextjs's"
   );
 });
 
@@ -132,14 +139,55 @@ add_task(async function test_menu_rows() {
   menu.openPopup(gBrowser.selectedTab, "after_start");
   await shown;
 
-  for (let item of menu.querySelectorAll(":scope > menuitem:not([hidden])")) {
+  let items = menu.querySelectorAll(":scope > menuitem:not([hidden])");
+  for (let item of items) {
     Assert.equal(box(item).height, ROW, `${item.id} is one row`);
     Assert.equal(getComputedStyle(item).textTransform, "lowercase");
   }
 
+  let content = box(menu.shadowRoot.querySelector("[part~=content]"));
+  let border = parseFloat(
+    getComputedStyle(menu.shadowRoot.querySelector("[part~=content]"))
+      .borderTopWidth
+  );
+  let first = box(items[0]);
+  Assert.less(
+    Math.abs(first.top - content.top - border),
+    1,
+    "The first row reaches the menu's line"
+  );
+  Assert.less(
+    Math.abs(first.left - content.left - border),
+    1,
+    "Rows reach the menu's sides"
+  );
+  Assert.less(
+    Math.abs(content.right - first.right - border),
+    1,
+    "Rows reach the menu's sides"
+  );
+
   let hidden = BrowserTestUtils.waitForEvent(menu, "popuphidden");
   menu.hidePopup();
   await hidden;
+});
+
+add_task(async function test_lists_of_choices_have_no_padding() {
+  let shown = BrowserTestUtils.waitForEvent(PanelUI.panel, "popupshown");
+  PanelUI.show();
+  await shown;
+  let body = PanelUI.panel.querySelector(
+    "#appMenu-mainView .panel-subview-body"
+  );
+  Assert.equal(getComputedStyle(body).paddingTop, "0px", "App menu");
+  Assert.equal(getComputedStyle(body).paddingLeft, "0px", "App menu");
+  let hidden = BrowserTestUtils.waitForEvent(PanelUI.panel, "popuphidden");
+  PanelUI.hide();
+  await hidden;
+
+  let results = gURLBar.querySelector(".urlbarView-results");
+  Assert.equal(getComputedStyle(results).paddingTop, "0px", "Suggestions");
+  Assert.equal(getComputedStyle(results).paddingLeft, "0px", "Suggestions");
 });
 
 add_task(function test_page_names_keep_their_case() {

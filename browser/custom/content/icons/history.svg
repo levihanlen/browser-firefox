@@ -1,2 +1,2 @@
-<!-- Tabler Icons (History), MIT License: https://github.com/tabler/tabler-icons -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="context-fill" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8l0 4l2 2"></path><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"></path></svg>
+<!-- life-nextjs's History, from scripts/lh-reader/icons.mjs by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-1.75 -1.75 12.5 12.5" fill="context-fill"><path d="M2.05 0.55L8.95 0.55L8.95 8.95L0.55 8.95L0.55 3.05L1.45 3.05L1.45 8.05L8.05 8.05L8.05 1.45L2.05 1.45ZM-1.686 5.45L1 2.764L3.686 5.45L2.414 5.45L1 4.036L-0.414 5.45ZM5.15 2.55L5.15 5.05L6.95 5.05L6.95 5.95L4.25 5.95L4.25 2.55Z"/></svg>
