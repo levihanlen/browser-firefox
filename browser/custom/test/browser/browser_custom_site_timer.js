@@ -64,8 +64,8 @@ async function answerQuestion(prompt, pass) {
   let buttons = [...prompt.get("answers").children];
   Assert.deepEqual(
     buttons.map(b => b.textContent).sort(),
-    ["No", "Yes"],
-    "Yes and No are the answers"
+    ["no", "yes"],
+    "yes and no are the answers"
   );
   buttons.find(b => (b.textContent == question.pass) == pass).click();
 }
