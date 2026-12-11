@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tab windows</title>
+</head>
+<body>
+  <a id="link" href="file_tab_windows.html?link">Link</a>
+  <a id="blank" href="file_tab_windows.html?blank" target="_blank">New window link</a>
+  <button id="open">window.open</button>
+  <script>
+    document.getElementById("open").addEventListener("click", () => {
+      window.open("file_tab_windows.html?open");
+    });
+  </script>
+</body>
+</html>

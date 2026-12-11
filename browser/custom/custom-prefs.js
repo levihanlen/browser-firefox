@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* global pref, sticky */
+/* global locked, pref, sticky */
 
 // The prebuilt engine in artifact builds was compiled for Firefox and looks
 // for "Firefox GPU Helper" and "Firefox Media Plugin Helper", while this app
@@ -112,9 +112,24 @@ pref("browser.urlbar.suggest.history", false);
 pref("browser.urlbar.autoFill", false);
 
 // Tabs
-pref("browser.tabs.closeWindowWithLastTab", false);
+// Every page is its own window, and the desktop's bar lists the windows, so
+// there's no tab strip (TabWindows.sys.mjs). Ctrl+T, Ctrl+click, middle-click
+// and every "in new tab" open a window, and so do links that open one from a
+// page (target="_blank", window.open) or from another app.
+pref("browser.custom.tabWindows.enabled", true);
+pref("browser.link.open_newwindow", 2);
+pref("browser.link.open_newwindow.override.external", 2);
+// Ctrl+W on a window's only tab closes the window.
+pref("browser.tabs.closeWindowWithLastTab", true);
 pref("browser.tabs.loadInBackground", false);
-pref("browser.custom.tabNumberHints.enabled", true);
+// The desktop groups and tiles windows, so Firefox's own tab groups, split
+// view and vertical tabs are off. Locked, so a profile that turned vertical
+// tabs on doesn't keep a list of tabs in the sidebar.
+pref("browser.tabs.groups.enabled", false, locked);
+pref("browser.tabs.splitView.enabled", false, locked);
+pref("sidebar.verticalTabs", false, locked);
+// With one tab a window, there are no tabs to number.
+pref("browser.custom.tabNumberHints.enabled", false);
 
 // Telemetry, studies and experiments
 pref("datareporting.healthreport.uploadEnabled", false);

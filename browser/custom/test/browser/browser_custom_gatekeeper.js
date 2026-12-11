@@ -393,6 +393,22 @@ add_task(async function test_the_pass_ends_when_the_last_tab_closes() {
   reset();
 });
 
+add_task(async function test_the_pass_ends_when_the_last_window_closes() {
+  let win = await BrowserTestUtils.openNewBrowserWindow();
+  let browser = win.gBrowser.selectedBrowser;
+  await load(browser, SITE_URL);
+  await letThrough(browser);
+  CustomGatekeeper._passes.get(SITE).left = 0;
+  let before = Date.now();
+  await BrowserTestUtils.closeWindow(win);
+  Assert.greaterOrEqual(
+    CustomGatekeeper._passes.get(SITE).left,
+    before,
+    "The grace period starts when the window closes"
+  );
+  reset();
+});
+
 add_task(async function test_own_sites_let_sites_through() {
   let own = pageURL(OWN_ORIGIN, OTHER_URL);
   await BrowserTestUtils.withNewTab(own, async browser => {

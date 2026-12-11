@@ -530,6 +530,15 @@ export const URILoadingHelper = {
       return;
     }
 
+    // lh browser: every page is its own window
+    // (browser/custom/TabWindows.sys.mjs).
+    if (
+      (where == "tab" || where == "tabshifted") &&
+      Services.prefs.getBoolPref("browser.custom.tabWindows.enabled", false)
+    ) {
+      where = "window";
+    }
+
     // Establish which window we'll load the link in.
     let w = this._resolveInitialTargetWindow(
       where,

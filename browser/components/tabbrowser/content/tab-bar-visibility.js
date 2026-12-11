@@ -21,8 +21,14 @@ var TabBarVisibility = {
 
     // To prevent tabs being lost, hiding the tabs toolbar should only work
     // when only a single tab is visible or tabs are displayed elsewhere.
+    // lh browser: every tab is its own window, and the desktop's bar lists them
+    // (browser/custom/TabWindows.sys.mjs).
+    let hasTabWindows = Services.prefs.getBoolPref(
+      "browser.custom.tabWindows.enabled",
+      false
+    );
     let hideTabsToolbar =
-      (isSingleTabWindow && hasSingleTab) || hasVerticalTabs;
+      (isSingleTabWindow && hasSingleTab) || hasVerticalTabs || hasTabWindows;
 
     // We only want a non-customized titlebar for popups. It should not be the
     // case, but if a popup window contains more than one tab we re-enable
