@@ -88,8 +88,8 @@ async function answer(cover, pass) {
   Assert.ok(question, `“${text}” is a Gatekeeper question`);
   Assert.deepEqual(
     buttons.map(b => b.textContent).sort(),
-    ["No", "Yes"],
-    "Yes and No are the answers"
+    ["no", "yes"],
+    "yes and no are the answers"
   );
   buttons.find(b => (b.textContent == question.pass) == pass).click();
 }

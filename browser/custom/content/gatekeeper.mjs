@@ -57,7 +57,7 @@ window.addEventListener("DOMContentLoaded", () => {
   let { questions } = args;
   let { text, pass } = questions[Math.floor(Math.random() * questions.length)];
   document.getElementById("question").textContent = text;
-  let buttons = ["Yes", "No"].map(answer => {
+  let buttons = ["yes", "no"].map(answer => {
     let button = document.createElement("button");
     button.type = "button";
     button.textContent = answer;

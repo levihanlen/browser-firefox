@@ -20,17 +20,18 @@ const DIALOG_URL = "chrome://browser/content/custom/site-timer.html";
  * site through. CustomGatekeeper asks them too, and they're the same as the
  * Gatekeeper's on levihanlen.com.
  *
- * @type {Array<{text: string, pass: "Yes" | "No"}>}
+ * @type {Array<{text: string, pass: "yes" | "no"}>}
  */
 export const GATEKEEPER_QUESTIONS = [
-  { text: "Is this for pleasure?", pass: "No" },
-  { text: "Is this productive?", pass: "Yes" },
-  { text: "Is this a distraction?", pass: "No" },
-  { text: "Will this help you grow?", pass: "Yes" },
-  { text: "Are you just killing time?", pass: "No" },
-  { text: "Is this essential?", pass: "Yes" },
-  { text: "Will this matter in a week?", pass: "Yes" },
-  { text: "Would future-you consider this time well spent?", pass: "Yes" },
+  { text: "is this for pleasure?", pass: "no" },
+  { text: "is this productive?", pass: "yes" },
+  { text: "is this a distraction?", pass: "no" },
+  { text: "will this help you grow?", pass: "yes" },
+  { text: "are you just killing time?", pass: "no" },
+  { text: "is this essential?", pass: "yes" },
+  { text: "will this matter in a week?", pass: "yes" },
+  { text: "would future-you consider this time well spent?", pass: "yes" },
+  { text: "would the highest version of myself do this?", pass: "yes" },
 ];
 
 /**
