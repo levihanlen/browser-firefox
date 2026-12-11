@@ -4,8 +4,12 @@ support-files = [
   "file_search_page.html",
   "file_site_keys.html",
   "file_site_timer.html",
+  "file_tab_windows.html",
   "../../../../dom/media/test/gizmo.mp4",
 ]
+# The other tests open tabs side by side, which would each be moved to a window
+# of their own. browser_custom_tab_windows.js turns it back on.
+prefs = ["browser.custom.tabWindows.enabled=false"]
 
 ["browser_custom_branding.js"]
 
@@ -20,6 +24,8 @@ support-files = [
 ["browser_custom_startup.js"]
 
 ["browser_custom_tab_number_hints.js"]
+
+["browser_custom_tab_windows.js"]
 
 ["browser_custom_theme.js"]
 

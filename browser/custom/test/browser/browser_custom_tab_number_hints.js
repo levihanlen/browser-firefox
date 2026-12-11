@@ -31,6 +31,13 @@ async function removeTabs(tabs) {
   }
 }
 
+add_setup(async function () {
+  // Off by default, since every tab is its own window.
+  await SpecialPowers.pushPrefEnv({
+    set: [["browser.custom.tabNumberHints.enabled", true]],
+  });
+});
+
 add_task(function test_hint_numbers() {
   Assert.equal(getTabNumberHint(0, 3), 1);
   Assert.equal(getTabNumberHint(2, 3), 3);
@@ -67,7 +74,7 @@ add_task(async function test_hints_match_shortcuts() {
 
 add_task(async function test_pref_turns_hints_off() {
   let tab = BrowserTestUtils.addTab(gBrowser, "about:blank");
-  await waitForHints(["1", "2"], "Hints are on by default");
+  await waitForHints(["1", "2"], "Hints are on");
 
   await SpecialPowers.pushPrefEnv({
     set: [["browser.custom.tabNumberHints.enabled", false]],

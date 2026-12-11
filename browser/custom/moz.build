@@ -23,6 +23,7 @@ MOZ_SRC_FILES += [
     "SiteKeys.sys.mjs",
     "SiteTimer.sys.mjs",
     "TabNumberHints.sys.mjs",
+    "TabWindows.sys.mjs",
 ]
 
 BROWSER_CHROME_MANIFESTS += ["test/browser/browser.toml"]

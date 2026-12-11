@@ -247,7 +247,14 @@ export const CustomGatekeeper = {
     window.addEventListener("visibilitychange", syncClocks);
     window.addEventListener(
       "unload",
-      () => Services.tm.dispatchToMainThread(syncClocks),
+      () => {
+        // A closing window's tabs close without a TabClose, and with a page
+        // to a window, closing the window is how a page is closed.
+        for (let browser of gBrowser.browsers) {
+          this._leave(this._sites.get(browser));
+        }
+        Services.tm.dispatchToMainThread(syncClocks);
+      },
       { once: true }
     );
   },

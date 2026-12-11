@@ -9,3 +9,4 @@ category browser-window-load moz-src:///browser/custom/SiteKeys.sys.mjs SiteKeys
 category browser-window-load moz-src:///browser/custom/SiteTimer.sys.mjs SiteTimer.initWindow
 category browser-window-load moz-src:///browser/custom/CustomGatekeeper.sys.mjs CustomGatekeeper.initWindow
 category browser-window-load moz-src:///browser/custom/TabNumberHints.sys.mjs TabNumberHints.initWindow
+category browser-window-load moz-src:///browser/custom/TabWindows.sys.mjs TabWindows.initWindow

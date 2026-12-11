@@ -30,7 +30,7 @@ add_task(function test_default_prefs() {
   let defaults = Services.prefs.getDefaultBranch("");
   Assert.equal(defaults.getStringPref("browser.startup.homepage"), CUSTOM_URL);
   Assert.equal(defaults.getStringPref("browser.custom.newTabURL"), CUSTOM_URL);
-  Assert.ok(!defaults.getBoolPref("browser.tabs.closeWindowWithLastTab"));
+  Assert.ok(defaults.getBoolPref("browser.tabs.closeWindowWithLastTab"));
   Assert.ok(!defaults.getBoolPref("browser.tabs.loadInBackground"));
   Assert.ok(!defaults.getBoolPref("datareporting.healthreport.uploadEnabled"));
   Assert.ok(
