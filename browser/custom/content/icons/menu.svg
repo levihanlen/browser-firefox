@@ -1,2 +1,2 @@
-<!-- Tabler Icons (Menu2), MIT License: https://github.com/tabler/tabler-icons -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="context-fill" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0"></path><path d="M4 12l16 0"></path><path d="M4 18l16 0"></path></svg>
+<!-- life-nextjs's Menu, from scripts/lh-reader/icons.mjs by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-1.75 -1.75 12.5 12.5" fill="context-fill"><path d="M0.05 2.05L8.95 2.05L8.95 2.95L0.05 2.95ZM0.05 6.05L8.95 6.05L8.95 6.95L0.05 6.95Z"/></svg>

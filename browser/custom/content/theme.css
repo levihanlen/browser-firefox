@@ -24,10 +24,9 @@
  * Every color is solid. Every single-line thing is one row tall (32px), with
  * its text 8px in from its edge; square buttons are a row wide and touch.
  * Text is 14px, 18px at most, and the interface is lowercase. Icons are the
- * site's own drawings at 18px (source/make_icons.mjs), and Tabler's at a 1.5
- * stroke where it has none. Corners are square, lines are 1pt,
- * there are no shadows, nothing animates, there is one font, and the weights
- * are normal and lh-bold (500).
+ * site's own drawings at 18px (source/make_icons.mjs). Corners are square,
+ * lines are 1pt, there are no shadows, nothing animates, there is one font,
+ * and the weights are normal and lh-bold (500).
  *
  * Registered as a user sheet by CustomTheme.sys.mjs, so every rule is scoped
  * to Firefox's own documents and uses !important to win over the theme
@@ -801,8 +800,7 @@
     text-transform: lowercase;
   }
 
-  /* Firefox's icons become the site's, or Tabler's where the site has none:
-   * bookmark, chevrons-right, home, menu, puzzle, user and volume. */
+  /* Firefox's icons become the site's. */
   #back-button {
     list-style-image: url("chrome://browser/content/custom/icons/arrow-left.svg") !important;
   }
