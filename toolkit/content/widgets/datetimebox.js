@@ -18,6 +18,7 @@ this.DateTimeBoxWidget = class {
     this.document = this.element.ownerDocument;
     this.window = this.document.defaultView;
     this.mEnableTimePicker = prefs["dom.forms.datetime.timepicker"];
+    this.mClock24 = prefs["browser.custom.clock24.enabled"];
     // When undefined, DOMLocalization will use the app locales.
     let locales;
     if (prefs["privacy.resistFingerprinting"]) {
@@ -1437,6 +1438,10 @@ this.DateTimeBoxWidget = class {
   }
 
   is12HourTime(aLocales) {
+    // lh browser: times are on a 24-hour clock (browser.custom.clock24.enabled).
+    if (this.mClock24) {
+      return false;
+    }
     let options = new Intl.DateTimeFormat(aLocales, {
       hour: "numeric",
     }).resolvedOptions();

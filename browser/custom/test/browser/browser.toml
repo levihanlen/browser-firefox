@@ -13,6 +13,8 @@ prefs = ["browser.custom.tabWindows.enabled=false"]
 
 ["browser_custom_branding.js"]
 
+["browser_custom_clock24.js"]
+
 ["browser_custom_embed_blocker.js"]
 
 ["browser_custom_gatekeeper.js"]
