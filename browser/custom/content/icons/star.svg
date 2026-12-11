@@ -1,2 +1,2 @@
-<!-- Tabler Icons (Star), MIT License: https://github.com/tabler/tabler-icons -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="context-fill" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"></path></svg>
+<!-- life-nextjs's Star, from scripts/lh-reader/icons.mjs by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-1.75 -1.75 12.5 12.5" fill="context-fill"><path d="M4.077 0.246L4.923 0.246L5.936 3.024L8.891 3.129L9.152 3.933L6.823 5.755L7.637 8.597L6.953 9.094L4.5 7.443L2.047 9.094L1.363 8.597L2.177 5.755L-0.152 3.933L0.109 3.129L3.064 3.024ZM3.702 3.902L1.375 3.985L3.209 5.419L2.568 7.658L4.5 6.357L6.432 7.658L5.791 5.419L7.625 3.985L5.298 3.902L4.5 1.713Z"/></svg>

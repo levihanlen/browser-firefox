@@ -1,2 +1,2 @@
-<!-- Tabler Icons (ChevronRight), MIT License: https://github.com/tabler/tabler-icons -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="context-fill" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"></path></svg>
+<!-- life-nextjs's ChevronRight, from scripts/lh-reader/icons.mjs by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-1.75 -1.75 12.5 12.5" fill="context-fill"><path d="M3.186 1.05L6.636 4.5L3.186 7.95L1.914 7.95L5.364 4.5L1.914 1.05Z"/></svg>

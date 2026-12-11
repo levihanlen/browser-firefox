@@ -22,11 +22,12 @@ pref("widget.macos.native-context-menus", false);
 // prefers-reduced-motion see too.
 pref("ui.prefersReducedMotion", 1);
 pref("toolkit.cosmeticAnimations.enabled", false);
-// Find-in-page highlights in the site's selection colors.
-pref("ui.textSelectAttentionBackground", "#dbdbdc");
-pref("ui.textSelectAttentionForeground", "#111014");
-pref("ui.textHighlightBackground", "#59585b");
-pref("ui.textHighlightForeground", "#ffffff");
+// Find-in-page highlights in the site's colors: the current match as its
+// selection (dark behind lightest), the others in the light shade.
+pref("ui.textSelectAttentionBackground", "#a0a0a0");
+pref("ui.textSelectAttentionForeground", "#121212");
+pref("ui.textHighlightBackground", "#3a3a3a");
+pref("ui.textHighlightForeground", "#e8e8e8");
 // Scrollbars as life-nextjs draws them with ::-webkit-scrollbar: a square 8px
 // bar edge to edge, light grey on nothing, dark grey under the pointer and
 // while dragged, never fading out. Every page and the browser's own interface

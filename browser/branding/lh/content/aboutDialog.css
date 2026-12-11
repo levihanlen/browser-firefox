@@ -3,8 +3,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 #aboutDialogContainer {
-  background-color: rgb(17, 16, 20);
-  color: rgba(255, 255, 255, 0.9);
+  background-color: #121212;
+  color: #e8e8e8;
   color-scheme: dark;
 }
 
@@ -16,11 +16,11 @@
 
 #bottomBox {
   padding: 15px 10px;
-  border-top: 1pt solid rgba(179, 179, 179, 0.25);
+  border-top: 1pt solid #3a3a3a;
 }
 
 #trademark {
-  color: rgba(255, 255, 255, 0.6);
+  color: #a0a0a0;
   font-size: xx-small;
   text-align: center;
   margin-block: 10px;

@@ -1,2 +1,2 @@
-<!-- Tabler Icons (Lock), MIT License: https://github.com/tabler/tabler-icons -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="context-fill" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"></path><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M8 11v-4a4 4 0 1 1 8 0v4"></path></svg>
+<!-- life-nextjs's Lock, from scripts/lh-reader/icons.mjs by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-1.75 -1.75 12.5 12.5" fill="context-fill"><path d="M0.05 3.55L8.95 3.55L8.95 8.95L0.05 8.95ZM1.55 4L1.55 0.05L7.45 0.05L7.45 4L6.55 4L6.55 0.95L2.45 0.95L2.45 4ZM3.915 5.615L5.085 5.615L5.085 6.785L3.915 6.785ZM0.95 8.05L8.05 8.05L8.05 4.45L0.95 4.45Z"/></svg>
