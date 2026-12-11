@@ -7,8 +7,7 @@
 //   node browser/custom/source/make_icons.mjs ~/life-nextjs
 //
 // Each file in content/icons named below is rewritten from the drawing of the
-// same name in life-nextjs's scripts/lh-reader/icons.mjs. The rest of
-// content/icons are Tabler's, for the icons the site has no drawing of.
+// same name in life-nextjs's scripts/lh-reader/icons.mjs.
 
 import { writeFileSync } from "node:fs";
 import process from "node:process";
@@ -18,23 +17,30 @@ import { pathToFileURL } from "node:url";
 const ICONS_FROM_SITE = {
   "arrow-left": "ArrowLeft",
   "arrow-right": "ArrowRight",
+  bookmark: "Bookmark",
   books: "Book",
   check: "Check",
   "chevron-down": "ChevronDown",
   "chevron-left": "ChevronLeft",
   "chevron-right": "ChevronRight",
   "chevron-up": "ChevronUp",
+  "chevrons-right": "ChevronsRight",
   dots: "Dots",
   download: "Download",
   history: "History",
+  home: "Home",
   lock: "Lock",
+  menu: "Menu",
   plus: "Plus",
+  puzzle: "Puzzle",
   refresh: "Refresh",
   search: "Search",
   settings: "Settings",
   sidebar: "LayoutSidebar",
   star: "Star",
   "star-filled": "StarFilled",
+  user: "User",
+  volume: "Volume",
   "volume-off": "VolumeOff",
   x: "X",
 };

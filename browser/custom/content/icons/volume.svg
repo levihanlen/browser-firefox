@@ -1,2 +1,2 @@
-<!-- Tabler Icons (Volume), MIT License: https://github.com/tabler/tabler-icons -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="context-fill" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 0 8"></path><path d="M17.7 5a9 9 0 0 1 0 14"></path><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"></path></svg>
+<!-- life-nextjs's Volume, from scripts/lh-reader/icons.mjs by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-1.75 -1.75 12.5 12.5" fill="context-fill"><path d="M0.05 2.55L2.337 2.55L5.95 -0.461L5.95 9.461L2.337 6.45L0.05 6.45ZM7.65 2.55L7.65 6.45L6.75 6.45L6.75 2.55ZM9.2 1.05L9.2 7.95L8.3 7.95L8.3 1.05ZM0.95 5.55L2.663 5.55L5.05 7.539L5.05 1.461L2.663 3.45L0.95 3.45Z"/></svg>
