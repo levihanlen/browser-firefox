@@ -3,26 +3,57 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 browser.jar:
+# Firefox's own drawings, wherever they're used, become the site's, which
+# source/make_icons.mjs draws from life-nextjs. The address bar's results set
+# theirs in script, out of CSS's reach.
+% override chrome://global/skin/icons/search-glass.svg chrome://browser/content/custom/icons/search.svg
+% override chrome://global/skin/icons/defaultFavicon.svg chrome://browser/content/custom/icons/file.svg
+% override chrome://global/skin/icons/page-portrait.svg chrome://browser/content/custom/icons/file.svg
+% override chrome://global/skin/icons/info.svg chrome://browser/content/custom/icons/info-circle.svg
+% override chrome://global/skin/icons/security.svg chrome://browser/content/custom/icons/lock.svg
+% override chrome://global/skin/icons/security-broken.svg chrome://browser/content/custom/icons/lock-open.svg
+% override chrome://global/skin/icons/more.svg chrome://browser/content/custom/icons/dots.svg
+% override chrome://global/skin/icons/close.svg chrome://browser/content/custom/icons/x.svg
+% override chrome://global/skin/icons/arrow-down-12.svg chrome://browser/content/custom/icons/chevron-down.svg
+% override chrome://global/skin/icons/settings.svg chrome://browser/content/custom/icons/settings.svg
+% override chrome://mozapps/skin/extensions/extension.svg chrome://browser/content/custom/icons/puzzle.svg
+% override chrome://browser/skin/forward.svg chrome://browser/content/custom/icons/arrow-right.svg
+% override chrome://browser/skin/back.svg chrome://browser/content/custom/icons/arrow-left.svg
+% override chrome://browser/skin/history.svg chrome://browser/content/custom/icons/history.svg
+% override chrome://browser/skin/bookmark.svg chrome://browser/content/custom/icons/bookmark.svg
+% override chrome://browser/skin/bookmark-hollow.svg chrome://browser/content/custom/icons/star.svg
+% override chrome://browser/skin/urlbar/badge-bookmark.svg chrome://browser/content/custom/icons/badge-bookmark.svg
+% override chrome://browser/skin/notification-icons/camera.svg chrome://browser/content/custom/icons/camera.svg
+% override chrome://browser/skin/notification-icons/microphone.svg chrome://browser/content/custom/icons/microphone.svg
+% override chrome://browser/skin/notification-icons/microphone-blocked.svg chrome://browser/content/custom/icons/microphone-off.svg
     content/browser/custom/embed-blocked.css (content/embed-blocked.css)
     content/browser/custom/gatekeeper.css (content/gatekeeper.css)
     content/browser/custom/gatekeeper.html (content/gatekeeper.html)
     content/browser/custom/gatekeeper.mjs (content/gatekeeper.mjs)
     content/browser/custom/icons/arrow-left.svg (content/icons/arrow-left.svg)
     content/browser/custom/icons/arrow-right.svg (content/icons/arrow-right.svg)
+    content/browser/custom/icons/badge-bookmark.svg (content/icons/badge-bookmark.svg)
     content/browser/custom/icons/bookmark.svg (content/icons/bookmark.svg)
     content/browser/custom/icons/books.svg (content/icons/books.svg)
+    content/browser/custom/icons/camera.svg (content/icons/camera.svg)
     content/browser/custom/icons/check.svg (content/icons/check.svg)
     content/browser/custom/icons/chevron-down.svg (content/icons/chevron-down.svg)
     content/browser/custom/icons/chevron-left.svg (content/icons/chevron-left.svg)
     content/browser/custom/icons/chevron-right.svg (content/icons/chevron-right.svg)
-    content/browser/custom/icons/chevrons-right.svg (content/icons/chevrons-right.svg)
     content/browser/custom/icons/chevron-up.svg (content/icons/chevron-up.svg)
+    content/browser/custom/icons/chevrons-right.svg (content/icons/chevrons-right.svg)
     content/browser/custom/icons/dots.svg (content/icons/dots.svg)
     content/browser/custom/icons/download.svg (content/icons/download.svg)
+    content/browser/custom/icons/file.svg (content/icons/file.svg)
     content/browser/custom/icons/history.svg (content/icons/history.svg)
     content/browser/custom/icons/home.svg (content/icons/home.svg)
+    content/browser/custom/icons/info-circle.svg (content/icons/info-circle.svg)
+    content/browser/custom/icons/link.svg (content/icons/link.svg)
+    content/browser/custom/icons/lock-open.svg (content/icons/lock-open.svg)
     content/browser/custom/icons/lock.svg (content/icons/lock.svg)
     content/browser/custom/icons/menu.svg (content/icons/menu.svg)
+    content/browser/custom/icons/microphone-off.svg (content/icons/microphone-off.svg)
+    content/browser/custom/icons/microphone.svg (content/icons/microphone.svg)
     content/browser/custom/icons/plus.svg (content/icons/plus.svg)
     content/browser/custom/icons/puzzle.svg (content/icons/puzzle.svg)
     content/browser/custom/icons/refresh.svg (content/icons/refresh.svg)

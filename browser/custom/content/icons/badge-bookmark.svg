@@ -1,0 +1,11 @@
+<!-- life-nextjs's Bookmark as the address bar's bookmark badge, by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<view id="ltr-icon" viewBox="0 0 24 24"/>
+<view id="ltr-mask" viewBox="24 0 24 24"/>
+<view id="rtl-icon" viewBox="48 0 24 24"/>
+<view id="rtl-mask" viewBox="72 0 24 24"/>
+<path id="icon" transform="translate(12 12) scale(0.96) translate(1.75 1.75)" fill="context-fill" d="M1.05 0.05L7.95 0.05L7.95 8.5L7.182 8.818L4.5 6.136L1.818 8.818L1.05 8.5ZM1.95 7.414L4.5 4.864L7.05 7.414L7.05 0.95L1.95 0.95Z"/>
+<g id="mask" transform="translate(24 0)"><rect fill="#fff" width="24" height="24"/><rect fill="#000" x="11" y="11" width="13" height="13"/></g>
+<use href="#icon" transform="translate(72 0) scale(-1 1)"/>
+<use href="#mask" transform="translate(120 0) scale(-1 1)"/>
+</svg>

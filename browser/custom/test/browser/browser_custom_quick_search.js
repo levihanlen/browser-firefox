@@ -3,7 +3,7 @@
 
 "use strict";
 
-const { QuickSearch, askURL, matchPlaces } = ChromeUtils.importESModule(
+const { DEBOUNCE_MS, QuickSearch, askURL } = ChromeUtils.importESModule(
   "moz-src:///browser/custom/QuickSearch.sys.mjs"
 );
 const { PlacesTestUtils } = ChromeUtils.importESModule(
@@ -17,6 +17,7 @@ const TEST_DIR = "https://example.com/browser/browser/custom/test/browser/";
 const ENDPOINT = `${TEST_DIR}file_quick_search.sjs`;
 const PAGE = `${TEST_DIR}file_search_page.html`;
 const HISTORY_URL = `${PAGE}?gym-history`;
+const ICONS = "chrome://browser/content/custom/icons/";
 
 async function type(value) {
   await UrlbarTestUtils.promiseAutocompleteResultPopup({
@@ -36,6 +37,20 @@ async function closeView() {
   gURLBar.handleRevert();
 }
 
+/** Every q the stand-in site was asked for since the last call. */
+async function asked() {
+  let response = await fetch(`${ENDPOINT}?log`, { cache: "no-store" });
+  return response.json();
+}
+
+function search(text) {
+  let controller = new AbortController();
+  return {
+    found: QuickSearch.search(text, controller.signal),
+    abort: () => controller.abort(),
+  };
+}
+
 add_setup(async function () {
   await SpecialPowers.pushPrefEnv({
     set: [
@@ -46,28 +61,29 @@ add_setup(async function () {
   });
   await PlacesUtils.history.clear();
   await PlacesTestUtils.addVisits({ uri: HISTORY_URL, title: "gym log" });
-  await QuickSearch.refresh();
-  registerCleanupFunction(async () => {
-    await PlacesUtils.history.clear();
-    QuickSearch.places = [];
-  });
+  await asked();
+  registerCleanupFunction(() => PlacesUtils.history.clear());
 });
 
-add_task(function test_places_fetched() {
+add_task(async function test_site_ranks() {
+  let { places, limit } = await search("note").found;
   Assert.deepEqual(
-    QuickSearch.places.map(place => place.name),
-    ["gym", "Gymnastics", "notes"],
-    "Every place, in the site's order"
+    places.map(place => place.name),
+    ["note", "philosophers notes"],
+    "The site's order, not the list's"
   );
+  Assert.equal(limit, 5);
+  Assert.deepEqual(await asked(), ["note"], "Asked with what's typed");
 });
 
-add_task(async function test_wrong_password_keeps_places() {
+add_task(async function test_wrong_password_is_no_places() {
   await SpecialPowers.pushPrefEnv({
     set: [["browser.custom.quickSearch.password", "wrong"]],
   });
-  await QuickSearch.refresh();
-  Assert.equal(QuickSearch.places.length, 3, "A 401 keeps the old places");
+  let { places } = await search("gym").found;
+  Assert.deepEqual(places, [], "A 401 lists no places");
   await SpecialPowers.popPrefEnv();
+  await asked();
 });
 
 add_task(async function test_password_file() {
@@ -79,29 +95,47 @@ add_task(async function test_password_file() {
       ["browser.custom.quickSearch.passwordFile", file],
     ],
   });
-  QuickSearch.places = [];
-  await QuickSearch.refresh();
-  Assert.equal(QuickSearch.places.length, 3, "Read the password from a file");
+  let { places } = await search("gym").found;
+  Assert.equal(places.length, 2, "Read the password from a file");
   await SpecialPowers.popPrefEnv();
   await IOUtils.remove(file);
+  await asked();
 });
 
-add_task(function test_match_places() {
-  let places = [
-    { name: "Gym", href: "a" },
-    { name: "notes", href: "b" },
-    { name: "gymnastics", href: "c" },
-  ];
-  Assert.deepEqual(
-    matchPlaces(places, "GY").map(p => p.href),
-    ["a", "c"],
-    "Case-insensitive, in list order"
+add_task(async function test_waits_for_typing_to_pause() {
+  let { found, abort } = search("g");
+  abort();
+  await Assert.rejects(found, /AbortError/, "Dropped");
+  // eslint-disable-next-line mozilla/no-arbitrary-setTimeout
+  await new Promise(resolve => setTimeout(resolve, DEBOUNCE_MS * 3));
+  Assert.deepEqual(await asked(), [], "Never sent");
+});
+
+add_task(async function test_stale_answer_is_dropped() {
+  let { found, abort } = search("slow");
+  await TestUtils.waitForCondition(
+    async () => (await asked()).includes("slow"),
+    "Sent"
   );
-  Assert.deepEqual(matchPlaces(places, "  "), [], "Nothing for blank text");
+  abort();
+  await Assert.rejects(found, /AbortError/, "Dropped while it's answered");
+});
+
+add_task(function test_ask_url() {
   Assert.equal(
     askURL(" what's up? "),
     "https://example.com/home?ask=what%27s+up%3F"
   );
+});
+
+add_task(async function test_rows_in_the_sites_order() {
+  let rows = await type("note");
+  Assert.deepEqual(
+    rows.map(row => row.url),
+    [`${PAGE}?note`, `${PAGE}?pn`],
+    '"note" before "philosophers notes"'
+  );
+  await closeView();
 });
 
 add_task(async function test_rows_places_then_history() {
@@ -116,10 +150,33 @@ add_task(async function test_rows_places_then_history() {
     ["1. gym", "2. Gymnastics", "3. gym log"],
     "Numbered for Ctrl/Cmd+1-9"
   );
+  Assert.deepEqual(
+    rows.map(row => row.result.payload.icon),
+    [`${ICONS}home.svg`, `${ICONS}home.svg`, `${ICONS}history.svg`],
+    "The site's drawings"
+  );
   Assert.ok(rows[0].heuristic, "Enter opens the first row");
   await closeView();
 });
 
+add_task(async function test_newer_typing_wins() {
+  gURLBar.focus();
+  gURLBar.search("slow");
+  let rows = await type("gym");
+  Assert.equal(rows[0].url, `${PAGE}?gym`, "What's typed now");
+  // eslint-disable-next-line mozilla/no-arbitrary-setTimeout
+  await new Promise(resolve => setTimeout(resolve, 1500));
+  Assert.equal(
+    UrlbarTestUtils.getResultCount(window),
+    rows.length,
+    "The slow answer never lands"
+  );
+  Assert.equal(
+    (await UrlbarTestUtils.getDetailsOfResultAt(window, 0)).url,
+    `${PAGE}?gym`
+  );
+  await closeView();
+});
 add_task(async function test_enter_opens_first_row() {
   await BrowserTestUtils.withNewTab("about:blank", async browser => {
     await type("gym");
@@ -159,6 +216,7 @@ add_task(async function test_typed_address_comes_first() {
   let rows = await type(typed);
   Assert.equal(rows[0].url, typed, "The typed address is the first row");
   Assert.ok(rows[0].heuristic, "Enter goes to the typed address");
+  Assert.equal(rows[0].result.payload.icon, `${ICONS}link.svg`);
   Assert.ok(
     rows.slice(1).every(row => row.url != typed),
     "It isn't listed twice"

@@ -19,6 +19,7 @@ const ICONS_FROM_SITE = {
   "arrow-right": "ArrowRight",
   bookmark: "Bookmark",
   books: "Book",
+  camera: "Camera",
   check: "Check",
   "chevron-down": "ChevronDown",
   "chevron-left": "ChevronLeft",
@@ -27,10 +28,16 @@ const ICONS_FROM_SITE = {
   "chevrons-right": "ChevronsRight",
   dots: "Dots",
   download: "Download",
+  file: "File",
   history: "History",
   home: "Home",
+  "info-circle": "InfoCircle",
+  link: "Link",
   lock: "Lock",
+  "lock-open": "LockOpen",
   menu: "Menu",
+  microphone: "Microphone",
+  "microphone-off": "MicrophoneOff",
   plus: "Plus",
   puzzle: "Puzzle",
   refresh: "Refresh",
@@ -66,3 +73,25 @@ for (const [file, drawing] of Object.entries(ICONS_FROM_SITE)) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="${ICON_VIEW_BOX}" fill="context-fill"><path d="${iconPath(ICONS[drawing])}"/></svg>\n`;
   writeFileSync(new URL(`${file}.svg`, out), svg);
 }
+
+// The badge the address bar puts on a bookmark's row, over the corner of its
+// icon. Firefox's sprite has four views: the badge, and the mask that cuts a
+// notch for it out of the icon, each twice for right-to-left.
+const badge = iconPath(ICONS.Bookmark);
+const [x, y, size] = ICON_VIEW_BOX.split(" ").map(Number);
+const place = `translate(12 12) scale(${12 / size}) translate(${-x} ${-y})`;
+writeFileSync(
+  new URL("badge-bookmark.svg", out),
+  `<!-- life-nextjs's Bookmark as the address bar's bookmark badge, by browser/custom/source/make_icons.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<view id="ltr-icon" viewBox="0 0 24 24"/>
+<view id="ltr-mask" viewBox="24 0 24 24"/>
+<view id="rtl-icon" viewBox="48 0 24 24"/>
+<view id="rtl-mask" viewBox="72 0 24 24"/>
+<path id="icon" transform="${place}" fill="context-fill" d="${badge}"/>
+<g id="mask" transform="translate(24 0)"><rect fill="#fff" width="24" height="24"/><rect fill="#000" x="11" y="11" width="13" height="13"/></g>
+<use href="#icon" transform="translate(72 0) scale(-1 1)"/>
+<use href="#mask" transform="translate(120 0) scale(-1 1)"/>
+</svg>
+`
+);

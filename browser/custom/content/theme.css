@@ -510,6 +510,7 @@
     --toolbox-background-gradient: none !important;
     --toolbox-text-color: var(--custom-darkest) !important;
     --toolbox-text-color-inactive: var(--custom-darkest) !important;
+    --inactive-titlebar-opacity: 1 !important;
     --toolbar-background-color: var(--custom-lightest) !important;
     --toolbar-text-color: var(--custom-darkest) !important;
     --chrome-content-separator-color: var(--custom-line) !important;
@@ -569,6 +570,25 @@
     .subviewbutton
   ) {
     transition: none !important;
+  }
+
+  /* A window behind another looks the same as the one in front. With the tab
+   * strip gone the nav bar is the title bar, which Firefox fades, and GTK
+   * gives inactive toolbars its backdrop colors. */
+  .browser-titlebar:-moz-window-inactive {
+    opacity: 1 !important;
+  }
+
+  toolbar:-moz-window-inactive {
+    color: var(--custom-darkest) !important;
+  }
+
+  #reload-button[disabled]:-moz-window-inactive {
+    opacity: 1 !important;
+  }
+
+  .toolbarbutton-badge:-moz-window-inactive {
+    filter: none !important;
   }
 
   /* Toolbars are one row each. */
@@ -845,8 +865,28 @@
     list-style-image: url("chrome://browser/content/custom/icons/sidebar.svg") !important;
   }
 
+  /* The account button draws its own picture, the account's photo or an
+   * avatar, rounded and ringed. It is the site's User, like any other
+   * button. */
   #fxa-toolbar-menu-button {
-    list-style-image: url("chrome://browser/content/custom/icons/user.svg") !important;
+    #fxa-avatar-image {
+      width: var(--custom-icon) !important;
+      height: var(--custom-icon) !important;
+      border-radius: 0 !important;
+      list-style-image: url("chrome://browser/content/custom/icons/user.svg") !important;
+    }
+
+    .avatar-container::after {
+      display: none !important;
+    }
+
+    > .toolbarbutton-badge-stack {
+      border: none !important;
+    }
+
+    #fxa-avatar-label {
+      display: none !important;
+    }
   }
 
   :is(#nav-bar-overflow-button, #PlacesChevron) {
