@@ -141,6 +141,12 @@ add_task(async function test_firefox_drawings_are_the_sites() {
     ["chrome://browser/skin/bookmark.svg", "Bookmark"],
     ["chrome://browser/skin/forward.svg", "ArrowRight"],
     ["chrome://browser/skin/urlbar/badge-bookmark.svg", "Bookmark"],
+    ["chrome://browser/skin/urlbar/badge-tab.svg", "Tab"],
+    ["chrome://browser/skin/trust-icon-active.svg", "ShieldCheck"],
+    ["chrome://browser/skin/permissions.svg", "AdjustmentsHorizontal"],
+    ["chrome://browser/skin/reader-mode.svg", "Book"],
+    ["chrome://browser/skin/notification-icons/geo.svg", "MapPin"],
+    ["chrome://global/skin/icons/security-warning.svg", "LockExclamation"],
   ]) {
     let response = await fetch(url);
     Assert.ok(
@@ -148,6 +154,13 @@ add_task(async function test_firefox_drawings_are_the_sites() {
       `${url} is the site's ${drawing}`
     );
   }
+  Assert.equal(
+    getComputedStyle(
+      document.querySelector("#picture-in-picture-button > .urlbar-icon")
+    ).listStyleImage,
+    'url("chrome://browser/content/custom/icons/picture-in-picture.svg")',
+    "The address bar's picture-in-picture button"
+  );
 });
 
 add_task(function test_account_button_is_plain() {

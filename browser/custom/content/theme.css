@@ -925,6 +925,27 @@
     list-style-image: url("chrome://browser/content/custom/icons/dots.svg") !important;
   }
 
+  /* Only the address bar's; a video's own button keeps Firefox's. */
+  #picture-in-picture-button > .urlbar-icon {
+    list-style-image: url("chrome://browser/content/custom/icons/picture-in-picture.svg") !important;
+  }
+
+  /* The badge for a page that offers a search engine. Firefox's carries its
+   * own colors, so the site's is given one. */
+  .searchmode-switcher[addengines]::part(button)::after,
+  .searchmode-switcher-panel-list > .searchmode-switcher-addEngine::part(button)::before,
+  .context-menu-add-engine::before {
+    background-image: url("chrome://browser/content/custom/icons/search-plus.svg") !important;
+    -moz-context-properties: fill !important;
+    fill: var(--custom-darkest) !important;
+  }
+
+  .searchbar-search-button[addengines="true"] > .searchbar-search-icon-overlay {
+    list-style-image: url("chrome://browser/content/custom/icons/search-plus.svg") !important;
+    -moz-context-properties: fill !important;
+    fill: var(--custom-darkest) !important;
+  }
+
   :is(.tab-audio-button, .tab-icon-overlay)[soundplaying] {
     list-style-image: url("chrome://browser/content/custom/icons/volume.svg") !important;
   }
