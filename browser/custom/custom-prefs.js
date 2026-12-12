@@ -116,11 +116,11 @@ pref("browser.urlbar.suggest.history", false);
 pref("browser.urlbar.autoFill", false);
 
 // /home's search in the address bar (QuickSearch.sys.mjs): Levi's places to go
-// whose name holds what's typed, then history, five rows, numbered for
+// for what's typed, ranked by the site, then history, five rows, numbered for
 // Ctrl/Cmd+1-9, and Ctrl/Cmd+Enter asks the /ai agent. The places come from
-// url, fetched with the site's password every refreshMinutes, never per key.
-// The password is password if it's set (about:config, never committed), or
-// else what's in passwordFile.
+// url?q=, asked with the site's password once typing pauses. The password is
+// password if it's set (about:config, never committed), or else what's in
+// passwordFile.
 pref("browser.custom.quickSearch.enabled", true);
 pref(
   "browser.custom.quickSearch.url",
@@ -131,7 +131,6 @@ pref(
   "browser.custom.quickSearch.passwordFile",
   "~/.config/levi-shell/password"
 );
-pref("browser.custom.quickSearch.refreshMinutes", 10);
 
 // Tabs
 // Every page is its own window, and the desktop's bar lists the windows, so

@@ -32,7 +32,7 @@ const RULES = [
   {
     rule: "colors are solid: nothing see-through",
     pattern:
-      /\b(?:rgba|hsla)\(|\b(?:rgb|hsl|oklch)\([^)]*\/|#[0-9a-f]{8}\b|\bopacity:/i,
+      /\b(?:rgba|hsla)\(|\b(?:rgb|hsl|oklch)\([^)]*\/|#[0-9a-f]{8}\b|\bopacity:(?!\s*1\b)/i,
   },
   {
     rule: "corners are square",
@@ -131,6 +131,90 @@ add_task(async function test_icons_are_the_sites() {
     (await response.text()).includes("life-nextjs's ArrowLeft"),
     "The icon is drawn from life-nextjs's"
   );
+});
+
+add_task(async function test_firefox_drawings_are_the_sites() {
+  for (let [url, drawing] of [
+    ["chrome://global/skin/icons/search-glass.svg", "Search"],
+    ["chrome://global/skin/icons/defaultFavicon.svg", "File"],
+    ["chrome://browser/skin/history.svg", "History"],
+    ["chrome://browser/skin/bookmark.svg", "Bookmark"],
+    ["chrome://browser/skin/forward.svg", "ArrowRight"],
+    ["chrome://browser/skin/urlbar/badge-bookmark.svg", "Bookmark"],
+    ["chrome://browser/skin/urlbar/badge-tab.svg", "Tab"],
+    ["chrome://browser/skin/trust-icon-active.svg", "ShieldCheck"],
+    ["chrome://browser/skin/permissions.svg", "AdjustmentsHorizontal"],
+    ["chrome://browser/skin/reader-mode.svg", "Book"],
+    ["chrome://browser/skin/notification-icons/geo.svg", "MapPin"],
+    ["chrome://global/skin/icons/security-warning.svg", "LockExclamation"],
+  ]) {
+    let response = await fetch(url);
+    Assert.ok(
+      (await response.text()).includes(`life-nextjs's ${drawing}`),
+      `${url} is the site's ${drawing}`
+    );
+  }
+  Assert.equal(
+    getComputedStyle(
+      document.querySelector("#picture-in-picture-button > .urlbar-icon")
+    ).listStyleImage,
+    'url("chrome://browser/content/custom/icons/picture-in-picture.svg")',
+    "The address bar's picture-in-picture button"
+  );
+});
+
+add_task(function test_account_button_is_plain() {
+  let button = document.getElementById("fxa-toolbar-menu-button");
+  let image = document.getElementById("fxa-avatar-image");
+  let style = getComputedStyle(image);
+  Assert.equal(
+    style.listStyleImage,
+    'url("chrome://browser/content/custom/icons/user.svg")',
+    "The site's User, not an avatar"
+  );
+  Assert.equal(style.borderTopLeftRadius, "0px", "Not cut into a circle");
+  Assert.equal(style.width, "18px", "The size of every icon");
+  let stack = button.querySelector(".toolbarbutton-badge-stack");
+  button.classList.add("avatar-button-background");
+  Assert.equal(getComputedStyle(stack).borderTopWidth, "0px", "No ring");
+  button.classList.remove("avatar-button-background");
+  Assert.equal(
+    getComputedStyle(button.querySelector(".avatar-container"), "::after")
+      .display,
+    "none",
+    "No dot"
+  );
+});
+
+add_task(async function test_inactive_window_looks_active() {
+  // As on Levi's desktop, where Firefox draws its own title bar, the part
+  // that fades.
+  let root = document.documentElement;
+  let drawsTitlebar = root.hasAttribute("customtitlebar");
+  root.setAttribute("customtitlebar", "");
+  registerCleanupFunction(() =>
+    root.toggleAttribute("customtitlebar", drawsTitlebar)
+  );
+  let titlebars = [...document.querySelectorAll(".browser-titlebar")];
+  let before = titlebars.map(bar => getComputedStyle(bar).color);
+  let other = await BrowserTestUtils.openNewBrowserWindow();
+  await TestUtils.waitForCondition(
+    () => document.documentElement.matches(":-moz-window-inactive"),
+    "This window is behind the new one"
+  );
+  Assert.greater(titlebars.length, 0);
+  titlebars.forEach((bar, index) => {
+    let style = getComputedStyle(bar);
+    Assert.equal(style.opacity, "1", `${bar.id} doesn't fade`);
+    Assert.equal(style.color, before[index], `${bar.id} keeps its color`);
+  });
+  Assert.equal(toolboxBackground(), SITE_BACKGROUND);
+  Assert.equal(
+    getComputedStyle(document.body).backgroundColor,
+    SITE_BACKGROUND,
+    "Neither does the window"
+  );
+  await BrowserTestUtils.closeWindow(other);
 });
 
 add_task(async function test_menu_rows() {

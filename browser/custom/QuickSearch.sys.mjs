@@ -12,6 +12,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
     "moz-src:///browser/components/urlbar/UrlbarProvidersManager.sys.mjs",
   UrlbarResult: "chrome://browser/content/urlbar/UrlbarResult.mjs",
   UrlbarShared: "chrome://browser/content/urlbar/UrlbarShared.mjs",
+  clearTimeout: "resource://gre/modules/Timer.sys.mjs",
   setTimeout: "resource://gre/modules/Timer.sys.mjs",
 });
 
@@ -19,36 +20,33 @@ const ENABLED_PREF = "browser.custom.quickSearch.enabled";
 const URL_PREF = "browser.custom.quickSearch.url";
 const PASSWORD_PREF = "browser.custom.quickSearch.password";
 const PASSWORD_FILE_PREF = "browser.custom.quickSearch.passwordFile";
-const REFRESH_PREF = "browser.custom.quickSearch.refreshMinutes";
 const PASSWORD_HEADER = "x-read2-password";
 
-/** Rows listed at most, places first, as /home lists them. */
+/** Rows listed at most when the site doesn't say, places first. */
 export const QUICK_LIMIT = 5;
 
-/**
- * @typedef {object} Place
- * @property {string} name
- *   What it is called, which is what is matched.
- * @property {string} href
- *   The full address it opens.
- */
+/** How long typing has to pause before the site is asked. */
+export const DEBOUNCE_MS = 100;
+
+/** How long the site is waited for before the rows go on without it. */
+const TIMEOUT_MS = 3000;
+
+/** The site's drawings for each kind of row, the same on every row. */
+const ICONS = {
+  place: "chrome://browser/content/custom/icons/home.svg",
+  history: "chrome://browser/content/custom/icons/history.svg",
+  typed: "chrome://browser/content/custom/icons/link.svg",
+};
 
 /**
- * @param {Place[]} places
- * @param {string} text
- * @returns {Place[]}
- *   The places whose name holds `text`, case-insensitive, in list order, at
- *   most QUICK_LIMIT: what /home lists first.
+ * @typedef {object} Row
+ * @property {string} name
+ *   What it's listed as.
+ * @property {string} href
+ *   The full address it opens.
+ * @property {keyof ICONS} kind
+ *   Where it comes from, which picks its icon.
  */
-export function matchPlaces(places, text) {
-  if (!text.trim()) {
-    return [];
-  }
-  let typed = text.toLowerCase();
-  return places
-    .filter(place => place.name.toLowerCase().includes(typed))
-    .slice(0, QUICK_LIMIT);
-}
 
 /**
  * @param {string} text
@@ -96,11 +94,30 @@ async function readPassword() {
 }
 
 /**
+ * @param {AbortSignal} signal
+ * @returns {Promise<void>}
+ *   Resolves once DEBOUNCE_MS pass, or rejects as soon as `signal` aborts.
+ */
+function pause(signal) {
+  return new Promise((resolve, reject) => {
+    let timer = lazy.setTimeout(resolve, DEBOUNCE_MS);
+    signal.addEventListener(
+      "abort",
+      () => {
+        lazy.clearTimeout(timer);
+        reject(signal.reason);
+      },
+      { once: true }
+    );
+  });
+}
+
+/**
  * @param {string} text
  * @param {number} limit
  * @param {Set<string>} skip
  *   Addresses already listed.
- * @returns {Promise<{name: string, href: string}[]>}
+ * @returns {Promise<Row[]>}
  *   Pages in the browser's history whose title or address holds `text`, the
  *   most recently visited first, as /home fills from its device's history.
  */
@@ -130,6 +147,7 @@ async function matchHistory(text, limit, skip) {
     found.push({
       name: row.getResultByName("title") || href.replace(/^https?:\/\//, ""),
       href,
+      kind: "history",
     });
     if (found.length == limit) {
       break;
@@ -140,18 +158,25 @@ async function matchHistory(text, limit, skip) {
 
 /**
  * Lists /home's places to go in the address bar as it's typed in, before
- * anything else: Levi's places whose name holds what's typed, then the
- * browser's history, five rows in all, numbered for Ctrl/Cmd+1-9. Enter opens
- * the first, unless what's typed is a web address, which then comes first.
- * With no rows the address bar is left to Firefox, where a web address goes
- * to its site and anything else to the default engine, levihanlen.com/search.
+ * anything else: the places levihanlen.com/api/search/quick finds for what's
+ * typed, in its order, then the browser's history, five rows in all, numbered
+ * for Ctrl/Cmd+1-9. Enter opens the first, unless what's typed is a web
+ * address, which then comes first. With no rows the address bar is left to
+ * Firefox, where a web address goes to its site and anything else to the
+ * default engine, levihanlen.com/search.
  */
 export class UrlbarProviderQuickSearch extends UrlbarProvider {
   /**
-   * @type {WeakMap<UrlbarQueryContext, {name: string, href: string}[]>}
+   * @type {WeakMap<UrlbarQueryContext, Row[]>}
    *   The rows found for each query.
    */
   #rows = new WeakMap();
+
+  /**
+   * @type {WeakMap<UrlbarQueryContext, AbortController>}
+   *   Each query's question to the site, until it's answered.
+   */
+  #asking = new WeakMap();
 
   get name() {
     return "CustomQuickSearch";
@@ -178,20 +203,43 @@ export class UrlbarProviderQuickSearch extends UrlbarProvider {
     ) {
       return false;
     }
-    QuickSearch.refreshIfStale();
-    let places = matchPlaces(QuickSearch.places, text);
+    let asking = new AbortController();
+    this.#asking.set(queryContext, asking);
+    let found;
+    try {
+      found = await QuickSearch.search(text, asking.signal);
+    } catch {
+      return false;
+    } finally {
+      this.#asking.delete(queryContext);
+    }
+    if (queryContext.canceled) {
+      return false;
+    }
+    let { places, limit } = found;
     let fixup = queryContext.fixupInfo;
     let typed =
       fixup?.href && !fixup.isSearch
-        ? [{ name: queryContext.trimmedSearchString, href: fixup.href }]
+        ? [
+            {
+              name: queryContext.trimmedSearchString,
+              href: fixup.href,
+              kind: "typed",
+            },
+          ]
         : [];
+    places = places.filter(place => place.href != fixup?.href);
     let listed = new Set([...typed, ...places].map(row => row.href));
-    let history = await matchHistory(text, QUICK_LIMIT - places.length, listed);
+    let history = await matchHistory(text, limit - places.length, listed);
     if (!places.length && !history.length) {
       return false;
     }
     this.#rows.set(queryContext, [...typed, ...places, ...history]);
     return true;
+  }
+
+  cancelQuery(queryContext) {
+    this.#asking.get(queryContext)?.abort();
   }
 
   startQuery(queryContext, addCallback) {
@@ -208,7 +256,7 @@ export class UrlbarProviderQuickSearch extends UrlbarProvider {
           payload: {
             url: row.href,
             title: `${index + 1}. ${row.name}`,
-            icon: lazy.UrlbarShared.getIconForUrl(row.href),
+            icon: ICONS[row.kind],
           },
         })
       );
@@ -217,21 +265,11 @@ export class UrlbarProviderQuickSearch extends UrlbarProvider {
 }
 
 /**
- * Keeps the list of places from levihanlen.com/api/search/quick, fetched once
- * and again every browser.custom.quickSearch.refreshMinutes while it's used,
- * so nothing is asked of the site as it's typed, and adds the address bar's
- * provider and keys.
+ * Asks levihanlen.com/api/search/quick for the places matching what's typed,
+ * once typing pauses, and adds the address bar's provider and keys. The site
+ * ranks them, the same way as /home.
  */
 export const QuickSearch = {
-  /** @type {Place[]} */
-  places: [],
-
-  /** When the places were last asked for. */
-  _fetchedAt: 0,
-
-  /** @type {?Promise<void>} */
-  _fetching: null,
-
   _provider: null,
 
   _start() {
@@ -242,53 +280,63 @@ export const QuickSearch = {
     lazy.ProvidersManager.getInstanceForSap("urlbar").registerProvider(
       this._provider
     );
-    // Not while the first window is still coming up.
-    lazy.setTimeout(() => this.refresh(), 5000);
-  },
-
-  refreshIfStale() {
-    let refreshMs = Services.prefs.getIntPref(REFRESH_PREF, 10) * 60 * 1000;
-    if (Date.now() - this._fetchedAt > refreshMs) {
-      this.refresh();
-    }
   },
 
   /**
-   * Fetches the places again. A failed fetch keeps the ones there were.
+   * Waits DEBOUNCE_MS, then asks the site for the places matching `text`.
+   * Aborting `signal` drops the question, before it's sent or while it's
+   * being answered. A failed or slow answer is no places.
    *
-   * @returns {Promise<void>}
+   * @param {string} text
+   * @param {AbortSignal} signal
+   * @returns {Promise<{places: Row[], limit: number}>}
+   *   Rejects only if `signal` aborts.
    */
-  refresh() {
-    this._fetchedAt = Date.now();
-    this._fetching ??= this._fetch().finally(() => (this._fetching = null));
-    return this._fetching;
-  },
-
-  async _fetch() {
+  async search(text, signal) {
+    let none = { places: [], limit: QUICK_LIMIT };
+    await pause(signal);
     let password = await readPassword();
+    signal.throwIfAborted();
     let url = Services.prefs.getStringPref(URL_PREF, "");
     if (!password || !url) {
-      return;
+      return none;
     }
+    url = new URL(url);
+    url.searchParams.set("q", text);
+    let request = new AbortController();
+    let stop = () => request.abort(signal.reason);
+    signal.addEventListener("abort", stop, { once: true });
+    let timer = lazy.setTimeout(() => request.abort(), TIMEOUT_MS);
     try {
       let response = await fetch(url, {
         headers: { [PASSWORD_HEADER]: password },
         credentials: "omit",
         cache: "no-store",
+        signal: request.signal,
       });
       if (!response.ok) {
-        console.error(`QuickSearch: ${url} answered ${response.status}`);
-        return;
+        console.error(`QuickSearch: ${url.origin} answered ${response.status}`);
+        return none;
       }
-      let { results } = await response.json();
-      this.places = results
-        .filter(
-          place =>
-            typeof place?.name == "string" && typeof place?.href == "string"
-        )
-        .map(({ name, href }) => ({ name, href }));
+      let { results, limit } = await response.json();
+      limit = Number.isInteger(limit) && limit > 0 ? limit : QUICK_LIMIT;
+      return {
+        places: results
+          .filter(
+            place =>
+              typeof place?.name == "string" && typeof place?.href == "string"
+          )
+          .slice(0, limit)
+          .map(({ name, href }) => ({ name, href, kind: "place" })),
+        limit,
+      };
     } catch (error) {
+      signal.throwIfAborted();
       console.error("QuickSearch:", error);
+      return none;
+    } finally {
+      lazy.clearTimeout(timer);
+      signal.removeEventListener("abort", stop);
     }
   },
 
