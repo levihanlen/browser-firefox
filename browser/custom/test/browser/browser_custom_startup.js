@@ -21,7 +21,7 @@ add_setup(async function () {
     set: [["browser.custom.gatekeeper.enabled", false]],
   });
   await TestUtils.waitForCondition(
-    () => Services.prefs.getIntPref("browser.custom.migrationVersion", 0) >= 2,
+    () => Services.prefs.getIntPref("browser.custom.migrationVersion", 0) >= 3,
     "Waiting for CustomStartup's one-time migration to finish"
   );
 });
@@ -135,5 +135,36 @@ add_task(async function test_default_search_engine() {
 add_task(function test_sponsored_suggestions_off() {
   Assert.ok(
     !Services.prefs.getBoolPref("browser.urlbar.suggest.quicksuggest.sponsored")
+  );
+});
+
+add_task(function test_no_sidebar_or_account_button() {
+  for (let id of ["sidebar-button", "fxa-toolbar-menu-button"]) {
+    Assert.equal(
+      CustomizableUI.getPlacementOfWidget(id),
+      null,
+      `${id} isn't in the top bar`
+    );
+    Assert.ok(!document.getElementById(id), `${id} isn't in the window`);
+  }
+});
+
+add_task(async function test_existing_profile_loses_sidebar_and_account() {
+  CustomizableUI.addWidgetToArea("sidebar-button", CustomizableUI.AREA_NAVBAR);
+  CustomizableUI.addWidgetToArea(
+    "fxa-toolbar-menu-button",
+    CustomizableUI.AREA_NAVBAR
+  );
+  Services.prefs.setIntPref("browser.custom.migrationVersion", 2);
+  await CustomStartup.migrate();
+  Assert.equal(Services.prefs.getIntPref("browser.custom.migrationVersion"), 3);
+  Assert.equal(CustomizableUI.getPlacementOfWidget("sidebar-button"), null);
+  Assert.equal(
+    CustomizableUI.getPlacementOfWidget("fxa-toolbar-menu-button"),
+    null
+  );
+  Assert.ok(
+    document.getElementById("toggleSidebarKb"),
+    "The sidebar keeps its shortcut"
   );
 });

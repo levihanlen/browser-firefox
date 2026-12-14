@@ -6,6 +6,8 @@ const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
   AboutNewTab: "resource:///modules/AboutNewTab.sys.mjs",
+  CustomizableUI:
+    "moz-src:///browser/components/customizableui/CustomizableUI.sys.mjs",
   SearchService: "moz-src:///toolkit/components/search/SearchService.sys.mjs",
 });
 
@@ -13,7 +15,7 @@ const NEW_TAB_URL_PREF = "browser.custom.newTabURL";
 const SEARCH_ENGINE_NAME_PREF = "browser.custom.searchEngine.name";
 const SEARCH_ENGINE_URL_PREF = "browser.custom.searchEngine.url";
 const MIGRATION_VERSION_PREF = "browser.custom.migrationVersion";
-const CURRENT_MIGRATION_VERSION = 2;
+const CURRENT_MIGRATION_VERSION = 3;
 
 export const CustomStartup = {
   init() {
@@ -90,6 +92,12 @@ export const CustomStartup = {
       // Like sponsored suggestions, Firefox Suggest is turned on per region at
       // startup.
       Services.prefs.setBoolPref("browser.urlbar.quicksuggest.enabled", false);
+    }
+    if (version < 3) {
+      // No sidebar or account button in the top bar. The sidebar's shortcuts
+      // still work, and Customize Toolbar can put either button back.
+      lazy.CustomizableUI.removeWidgetFromArea("sidebar-button");
+      lazy.CustomizableUI.removeWidgetFromArea("fxa-toolbar-menu-button");
     }
     Services.prefs.setIntPref(
       MIGRATION_VERSION_PREF,
