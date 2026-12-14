@@ -164,6 +164,14 @@ add_task(async function test_firefox_drawings_are_the_sites() {
 });
 
 add_task(function test_account_button_is_plain() {
+  // It isn't in the top bar unless put back with Customize Toolbar.
+  CustomizableUI.addWidgetToArea(
+    "fxa-toolbar-menu-button",
+    CustomizableUI.AREA_NAVBAR
+  );
+  registerCleanupFunction(() =>
+    CustomizableUI.removeWidgetFromArea("fxa-toolbar-menu-button")
+  );
   let button = document.getElementById("fxa-toolbar-menu-button");
   let image = document.getElementById("fxa-avatar-image");
   let style = getComputedStyle(image);
