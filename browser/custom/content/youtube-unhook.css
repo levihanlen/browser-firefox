@@ -1,0 +1,56 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* The line YouTubeUnhookChild puts where comments or recommendations would
+ * be, as a user sheet in YouTube's page, so every value is !important to win
+ * over the page's own. It takes YouTube's font and its text colors, by their
+ * current names, then their older ones, then fixed shades for YouTube's light
+ * and dark looks (html[dark]). The button is lh-btn-secondary: a row tall,
+ * 8px in, no border, no fill, bold, and the light shade under the pointer. */
+
+/* YouTube's page has none of Firefox's design tokens. */
+/* stylelint-disable stylelint-plugin-mozilla/use-design-tokens */
+
+lh-unhook {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  min-height: 32px !important;
+  margin: 12px 0 !important;
+  padding: 0 !important;
+  font-family: "Roboto", "Arial", sans-serif !important;
+  font-size: 14px !important;
+  font-weight: normal !important;
+  line-height: 32px !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: pre-wrap !important;
+  --lh-unhook-text: #0f0f0f;
+  --lh-unhook-quiet: #606060;
+  --lh-unhook-light: rgba(0, 0, 0, 0.05);
+  color: var(--yt-sys-color-baseline--text-secondary, var(--yt-spec-text-secondary, var(--lh-unhook-quiet))) !important;
+
+  > button {
+    all: unset !important;
+    height: 32px !important;
+    padding: 0 8px !important;
+    font: inherit !important;
+    font-weight: 500 !important;
+    color: var(--yt-sys-color-baseline--text-primary, var(--yt-spec-text-primary, var(--lh-unhook-text))) !important;
+    cursor: pointer !important;
+  }
+
+  > button:hover {
+    background-color: var(--lh-unhook-light) !important;
+  }
+
+  > button:focus-visible {
+    outline: 1px solid currentColor !important;
+  }
+}
+
+html[dark] lh-unhook {
+  --lh-unhook-text: #f1f1f1;
+  --lh-unhook-quiet: #aaa;
+  --lh-unhook-light: rgba(255, 255, 255, 0.1);
+}

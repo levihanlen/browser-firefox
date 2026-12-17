@@ -35,3 +35,5 @@ prefs = ["browser.custom.tabWindows.enabled=false"]
 ["browser_custom_theme.js"]
 
 ["browser_custom_update.js"]
+
+["browser_custom_youtube_unhook.js"]
