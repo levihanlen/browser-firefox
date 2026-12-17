@@ -25,6 +25,9 @@ MOZ_SRC_FILES += [
     "SiteTimer.sys.mjs",
     "TabNumberHints.sys.mjs",
     "TabWindows.sys.mjs",
+    "YouTubeUnhook.sys.mjs",
+    "YouTubeUnhookChild.sys.mjs",
+    "YouTubeUnhookParent.sys.mjs",
 ]
 
 BROWSER_CHROME_MANIFESTS += ["test/browser/browser.toml"]

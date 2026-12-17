@@ -4,6 +4,7 @@ category browser-before-ui-startup moz-src:///browser/custom/CustomUpdate.sys.mj
 category browser-before-ui-startup moz-src:///browser/custom/SiteTimer.sys.mjs SiteTimer.init
 category browser-before-ui-startup moz-src:///browser/custom/EmbedBlocker.sys.mjs EmbedBlocker.init
 category browser-before-ui-startup moz-src:///browser/custom/CustomGatekeeper.sys.mjs CustomGatekeeper.init
+category browser-before-ui-startup moz-src:///browser/custom/YouTubeUnhook.sys.mjs YouTubeUnhook.init
 category browser-window-load moz-src:///browser/custom/CustomStartup.sys.mjs CustomStartup.initWindow
 category browser-window-load moz-src:///browser/custom/SiteKeys.sys.mjs SiteKeys.initWindow
 category browser-window-load moz-src:///browser/custom/SiteTimer.sys.mjs SiteTimer.initWindow
@@ -11,3 +12,4 @@ category browser-window-load moz-src:///browser/custom/CustomGatekeeper.sys.mjs 
 category browser-window-load moz-src:///browser/custom/TabNumberHints.sys.mjs TabNumberHints.initWindow
 category browser-window-load moz-src:///browser/custom/TabWindows.sys.mjs TabWindows.initWindow
 category browser-window-load moz-src:///browser/custom/QuickSearch.sys.mjs QuickSearch.initWindow
+category browser-window-load moz-src:///browser/custom/YouTubeUnhook.sys.mjs YouTubeUnhook.initWindow
