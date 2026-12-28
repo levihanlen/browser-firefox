@@ -130,3 +130,68 @@ add_task(async function test_other_sites_unchanged() {
     );
   }
 });
+
+function fieldText(browser, id) {
+  return SpecialPowers.spawn(browser, [id], fieldId => {
+    let field = content.document.getElementById(fieldId);
+    return field.value ?? field.textContent;
+  });
+}
+
+async function pressInField(browser, id, key) {
+  let before = await fieldText(browser, id);
+  EventUtils.synthesizeKey(key, { accelKey: true });
+  await TestUtils.waitForCondition(
+    async () => (await fieldText(browser, id)) != before,
+    `Waiting for accel+${key} to change #${id}`
+  );
+  // A second edit would come with the page's reply, which is back by now.
+  await SpecialPowers.spawn(browser, [], () => {});
+  await TestUtils.waitForTick();
+  return fieldText(browser, id);
+}
+
+add_task(async function test_edit_keys_run_once_on_own_site() {
+  await BrowserTestUtils.withNewTab(OWN_URL, async browser => {
+    // preventDefault() clears isReplyEventFromRemoteContent, so replies are
+    // told apart before the browser's listeners run.
+    let replies = new WeakSet();
+    let keydownReplies = [];
+    let onCapture = event => {
+      if (event.isReplyEventFromRemoteContent) {
+        replies.add(event);
+      }
+    };
+    let onKeyDown = event => {
+      if (replies.has(event)) {
+        keydownReplies.push(event.defaultPrevented);
+      }
+    };
+    window.addEventListener("keydown", onCapture, true);
+    window.addEventListener("keydown", onKeyDown, { mozSystemGroup: true });
+
+    for (let id of ["textarea", "editable"]) {
+      await SpecialPowers.spawn(browser, [id], fieldId =>
+        content.document.getElementById(fieldId).focus()
+      );
+      browser.focus();
+      SpecialPowers.clipboardCopyString("x");
+
+      is(await pressInField(browser, id, "v"), "x", `#${id} pasted once`);
+      is(await pressInField(browser, id, "v"), "xx", `#${id} pasted again`);
+      is(await pressInField(browser, id, "z"), "x", `#${id} undid once`);
+
+      EventUtils.synthesizeKey("a", { accelKey: true });
+      is(await pressInField(browser, id, "x"), "", `#${id} cut`);
+      is(await pressInField(browser, id, "v"), "x", `#${id} pasted the cut`);
+    }
+
+    window.removeEventListener("keydown", onCapture, true);
+    window.removeEventListener("keydown", onKeyDown, { mozSystemGroup: true });
+    Assert.ok(keydownReplies.length, "The page sent its keydowns back");
+    Assert.ok(
+      keydownReplies.every(prevented => prevented),
+      "No keydown reply goes on to the macOS menu bar"
+    );
+  });
+});

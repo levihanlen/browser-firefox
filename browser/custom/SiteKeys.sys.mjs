@@ -43,6 +43,26 @@ export const SiteKeys = {
     // On the window, so it runs before the window's keysets do.
     window.addEventListener("keydown", this, true);
     window.addEventListener("keypress", this, true);
+    // Last, after the browser's own keydown listeners.
+    window.addEventListener("keydown", event => this.onKeyDownReply(event), {
+      mozSystemGroup: true,
+    });
+  },
+
+  /**
+   * Whether a key press goes to the page before the browser.
+   *
+   * @param {KeyboardEvent} event
+   * @returns {boolean}
+   */
+  isPageFirst(event) {
+    let browser = event.target;
+    return (
+      event.isTrusted &&
+      browser?.isRemoteBrowser === true &&
+      isShortcut(event) &&
+      this.isOwnSite(browser.currentURI)
+    );
   },
 
   /**
@@ -54,19 +74,31 @@ export const SiteKeys = {
    * @param {KeyboardEvent} event
    */
   handleEvent(event) {
-    let browser = event.target;
-    if (
-      !event.isTrusted ||
-      event.isReplyEventFromRemoteContent ||
-      browser?.isRemoteBrowser !== true ||
-      !isShortcut(event) ||
-      !this.isOwnSite(browser.currentURI)
-    ) {
+    if (event.isReplyEventFromRemoteContent || !this.isPageFirst(event)) {
       return;
     }
     event.requestReplyFromRemoteContent();
     // A keyset that saw the key now would mark a reserved one as the
     // browser's own, and it would never reach the page.
     event.stopPropagation();
+  },
+
+  /**
+   * On macOS the widget hands a reply nothing in the browser took to the menu
+   * bar. Stock Firefox only asks for the keypress's reply, so only the
+   * keypress gets there. A keydown reply getting there ran Edit > Paste on
+   * Cmd+V, and the page's editor pasted again on the keypress. The keypress's
+   * reply still goes to the menu bar, so a menu-only shortcut runs once.
+   *
+   * @param {KeyboardEvent} event
+   */
+  onKeyDownReply(event) {
+    if (
+      event.isReplyEventFromRemoteContent &&
+      !event.defaultPrevented &&
+      this.isPageFirst(event)
+    ) {
+      event.preventDefault();
+    }
   },
 };
